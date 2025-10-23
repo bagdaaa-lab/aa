@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CENA FESTIVAL 2025 - Promoção Exclusiva 🎟️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a, #1c1c1c);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: #111;
+      border-bottom: 3px solid #ff3131;
+    }
+    header img {
+      width: 200px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 50px auto;
+      background: #141414;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(255, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      overflow: hidden;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; 
+      object-position: center;
+      background-color: #000;
+    }
+
+    @media (max-width: 768px) {
+      .hero { height: 300px; }
+      .hero img { object-fit: contain; } 
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #ff3131;
+      text-transform: uppercase;
+      margin: 25px 0 10px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #ddd;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .content {
+      padding: 40px 30px;
+    }
+
+    .description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #ccc;
+      text-align: justify;
+      margin-bottom: 35px;
+    }
+
+    .offer-box {
+      background: #1f1f1f;
+      border: 2px solid #ff3131;
+      border-radius: 14px;
+      padding: 25px;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .offer-box h2 {
+      margin: 0;
+      font-size: 1.6rem;
+      color: #ff3131;
+    }
+
+    .price {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin: 15px 0;
+    }
+
+    .price del {
+      color: #777;
+      font-size: 1.2rem;
+      margin-right: 10px;
+    }
+
+    .timer {
+      font-size: 1.3rem;
+      color: #ffd700;
+      margin: 10px 0 25px;
+    }
+
+    .buy-button {
+      background: linear-gradient(90deg, #ff3131, #ff6b6b);
+      color: white;
+      padding: 18px 60px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.3s ease;
+      display: inline-block;
+    }
+
+    .buy-button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #ff4444, #ff7a7a);
+    }
+
+    .urgency {
+      font-size: 0.9rem;
+      color: #bbb;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      .price { font-size: 2rem; }
+      h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://www.bilheteriadigital.com/themes/novolayout/images/logobilheteriadigital.svg" alt="Logo Bilheteria Digital">
+  </header>
+
+  <main>
+    <div class="hero">
+      <img src="63054a.jpg" alt="CENA Festival 2025 - São Paulo">
+    </div>
+
+    <div class="content">
+      <h1>CENA FESTIVAL 2025</h1>
+      <p class="subtitle">🔥 21, 22 e 23 de Novembro — São Paulo 🔥</p>
+
+      <p class="description">
+        O <strong>CENA2K</strong> retorna em <strong>2025</strong> com <strong>03 dias de Festival</strong> para celebrar a força do Hip-Hop brasileiro 
+        e reafirmar a missão de consagrar São Paulo como o epicentro da cultura urbana. 
+        Três dias de música, arte e experiências únicas que vão marcar sua vida. 
+        Garanta agora o seu passaporte para essa vivência inesquecível — antes que o preço volte ao normal!
+      </p>
+
+      <div class="offer-box">
+        <h2>🎟️ Promoção Exclusiva por Tempo Limitado 🎟️</h2>
+        <div class="price">
+          <del>R$300,00</del> <span>R$180,00</span>
+        </div>
+        <div class="timer">⏳ Oferta expira em <span id="countdown">15:00</span></div>
+        <a href="#" class="buy-button">COMPRAR AGORA</a>
+        <div class="urgency">Restam apenas <strong>alguns acessos</strong> disponíveis nesta condição promocional!</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 CENA Festival | Produzido por Bilheteria Digital. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const COUNTDOWN_KEY = 'promo_timer';
+    const countdownEl = document.getElementById('countdown');
+    const duration = 15 * 60 * 1000;
+
+    let endTime = localStorage.getItem(COUNTDOWN_KEY);
+    const now = Date.now();
+
+    if (!endTime || now > endTime) {
+      endTime = now + duration;
+      localStorage.setItem(COUNTDOWN_KEY, endTime);
+    }
+
+    function updateTimer() {
+      const remaining = endTime - Date.now();
+      if (remaining <= 0) {
+        countdownEl.textContent = "00:00";
+        localStorage.removeItem(COUNTDOWN_KEY);
+        return;
+      }
+      const minutes = Math.floor(remaining / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      countdownEl.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+  </script>
+</body>
+</html>
